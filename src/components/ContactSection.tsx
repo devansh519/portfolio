@@ -1,7 +1,8 @@
 "use client";
 
+import { useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Mail } from "lucide-react";
 import { siteContent } from "@/data/content";
 import { Container } from "@/components/ui/Container";
 import { GitHubIcon, LinkedInIcon } from "@/components/Icons";
@@ -10,11 +11,40 @@ export function ContactSection() {
   const shouldReduceMotion = useReducedMotion();
   const { profile, contactSection } = siteContent;
 
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [topic, setTopic] = useState("");
+  const [message, setMessage] = useState("");
+  const [submittedNotice, setSubmittedNotice] = useState(false);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const subject = topic
+      ? `[Portfolio] ${topic} — ${name.trim() || "Inquiry"}`
+      : `[Portfolio] Message from ${name.trim() || "Visitor"}`;
+
+    const bodyLines = [
+      `Name: ${name.trim()}`,
+      `Email: ${email.trim()}`,
+      topic ? `Topic: ${topic}` : null,
+      "",
+      message.trim(),
+    ].filter((line): line is string => line !== null);
+
+    const mailtoUrl = `mailto:${profile.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+
+    setSubmittedNotice(true);
+    window.location.href = mailtoUrl;
+  }
+
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-24 py-16 sm:py-24"
+      className="scroll-mt-20 pt-7 pb-12 sm:pt-9 sm:pb-14 lg:pt-12 lg:pb-16"
     >
       <Container>
         <motion.div
@@ -22,66 +52,169 @@ export function ContactSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.35, ease: "easeOut" }}
-          className="rounded-[28px] border border-border bg-surface p-8 shadow-xs sm:p-12 lg:p-14"
+          className="rounded-2xl border border-navy-border bg-navy-surface p-6 text-navy-foreground shadow-sm sm:p-9 lg:p-11"
         >
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
-              <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-accent uppercase">
-                {contactSection.eyebrow}
-              </p>
+          <div className="mx-auto max-w-2xl">
+            <p className="font-mono text-[11px] font-semibold tracking-[0.14em] text-contrast-accent-text uppercase">
+              {contactSection.eyebrow}
+            </p>
 
-              <h2
-                id="contact-heading"
-                className="mt-4 text-3xl font-bold tracking-[-0.025em] text-foreground sm:text-4xl lg:text-5xl"
-              >
-                {contactSection.heading}
-              </h2>
+            <h2
+              id="contact-heading"
+              className="font-display mt-3 text-[clamp(2.5rem,4.8vw,3.75rem)] font-extrabold tracking-tight uppercase leading-[0.92]"
+            >
+              <span className="block text-navy-foreground">
+                {contactSection.headingTop}
+              </span>
+              <span className="block text-navy-muted/40">
+                {contactSection.headingBottom}
+              </span>
+            </h2>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
-                {contactSection.description}
-              </p>
+            <form onSubmit={handleSubmit} className="mt-6 space-y-4 sm:mt-7">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="mb-2 block text-xs font-medium text-navy-muted"
+                  >
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your Name"
+                    className="w-full rounded-xl border border-navy-border bg-navy-subtle px-4 py-3 text-sm text-navy-foreground placeholder:text-navy-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/35"
+                  />
+                </div>
 
-              <div className="mt-6">
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-2 font-mono text-sm font-medium text-foreground underline decoration-accent/60 underline-offset-4 transition-colors hover:text-accent sm:text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
-                >
-                  <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
-                  <span>{profile.email}</span>
-                </a>
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="mb-2 block text-xs font-medium text-navy-muted"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@email.com"
+                    className="w-full rounded-xl border border-navy-border bg-navy-subtle px-4 py-3 text-sm text-navy-foreground placeholder:text-navy-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/35"
+                  />
+                </div>
               </div>
-            </div>
 
-            <div className="flex flex-col items-start gap-4 lg:col-span-4 lg:items-end">
+              <div>
+                <label
+                  htmlFor="contact-topic"
+                  className="mb-2 block text-xs font-medium text-navy-muted"
+                >
+                  Inquiry
+                </label>
+                <div className="relative">
+                  <select
+                    id="contact-topic"
+                    name="topic"
+                    value={topic}
+                    onChange={(e) => setTopic(e.target.value)}
+                    className="w-full appearance-none rounded-xl border border-navy-border bg-navy-subtle px-4 py-3 pr-10 text-sm text-navy-foreground transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/35"
+                  >
+                    <option value="">Select...</option>
+                    {contactSection.topics.map((item) => (
+                      <option key={item} value={item}>
+                        {item}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-navy-muted"
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="mb-2 block text-xs font-medium text-navy-muted"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  required
+                  rows={4}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Message"
+                  className="w-full resize-y rounded-xl border border-navy-border bg-navy-subtle px-4 py-3 text-sm text-navy-foreground placeholder:text-navy-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/35"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full cursor-pointer rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground shadow-xs transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-navy-surface"
+              >
+                {contactSection.ctaLabel}
+              </button>
+
+              {submittedNotice && (
+                <p
+                  role="status"
+                  className="text-xs text-navy-muted"
+                >
+                  Opening your email client for{" "}
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="font-medium text-accent underline underline-offset-2"
+                  >
+                    {profile.email}
+                  </a>
+                  .
+                </p>
+              )}
+            </form>
+
+            {/* Direct Links Fallback */}
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-navy-border pt-6">
               <a
                 href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-6 py-3.5 text-sm font-medium text-white shadow-xs transition-colors duration-150 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
+                className="inline-flex items-center gap-2 font-mono text-xs font-medium text-navy-muted transition-colors hover:text-accent sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
               >
-                <span>{contactSection.ctaLabel}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
+                <span>{profile.email}</span>
               </a>
 
-              <div className="flex flex-wrap items-center gap-4 pt-1">
+              <div className="flex flex-wrap items-center gap-5">
                 <a
                   href={profile.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-navy-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
                 >
                   <GitHubIcon className="h-4 w-4" />
                   <span>GitHub</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
                 </a>
 
                 <a
                   href={profile.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-navy-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
                 >
                   <LinkedInIcon className="h-4 w-4" />
                   <span>LinkedIn</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
                 </a>
               </div>
             </div>

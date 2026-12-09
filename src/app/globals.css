@@ -3,21 +3,37 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Color tokens — Light theme (default) */
-  --background: #f6f6f7;
-  --surface: #ffffff;
-  --surface-subtle: #f1f2f4;
-  --foreground: #141416;
-  --muted: #52525b;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --accent: #0d9488;
-  --accent-hover: #0f766e;
-  --accent-foreground: #ffffff;
-  --accent-soft: #ecf8f7;
-  --accent-border: #b8e6e1;
-  --banner: #4695a3;
-  --banner-foreground: #ffffff;
+  /* 60% Cream — Primary & secondary light surfaces */
+  --background: #f3ebdd;
+  --surface: #f8f4eb;
+  --surface-subtle: #eae0cf;
+
+  /* 30% Navy — Headings, text contrast, structural & dark card surfaces */
+  --foreground: #192e50;
+  --muted: #425472;
+  --border: rgba(25, 46, 80, 0.14);
+  --border-strong: rgba(25, 46, 80, 0.28);
+  --navy-surface: #192e50;
+  --navy-deep: #14243d;
+  --navy-foreground: #f8f4eb;
+  --navy-muted: #c8d1df;
+  --navy-border: rgba(248, 244, 235, 0.16);
+  --navy-subtle: #223b65;
+
+  /* Footer */
+  --footer-bg: #14243d;
+  --footer-foreground: #f8f4eb;
+  --footer-muted: #c8d1df;
+  --footer-border: rgba(248, 244, 235, 0.16);
+
+  /* 10% Coral — Primary CTAs, active indicators, icons & interaction accents */
+  --accent: #f47770;
+  --accent-hover: #e66058;
+  --accent-foreground: #14243d;
+  --accent-text: #b8423b;
+  --contrast-accent-text: #f47770;
+  --accent-soft: rgba(244, 119, 112, 0.14);
+  --accent-border: rgba(244, 119, 112, 0.45);
 
   /* Spacing & radius tokens */
   --radius-sm: 0.5rem;
@@ -26,21 +42,35 @@
 }
 
 .dark {
-  /* Color tokens — Dark theme */
-  --background: #09090b;
-  --surface: #121215;
-  --surface-subtle: #1a1a1f;
-  --foreground: #f4f4f5;
-  --muted: #a1a1aa;
-  --border: #27272a;
-  --border-strong: #3f3f46;
-  --accent: #2dd4bf;
-  --accent-hover: #5eead4;
-  --accent-foreground: #042f2e;
-  --accent-soft: #092c2a;
-  --accent-border: #115e59;
-  --banner: #134e57;
-  --banner-foreground: #f4f4f5;
+  /* Dark theme — Deep Navy background, lighter Navy cards, Cream text, Coral accents */
+  --background: #14243d;
+  --surface: #192e50;
+  --surface-subtle: #203961;
+
+  --foreground: #f3ebdd;
+  --muted: #c8d1df;
+  --border: rgba(243, 235, 221, 0.14);
+  --border-strong: rgba(243, 235, 221, 0.28);
+  --navy-surface: #1d355c;
+  --navy-deep: #0f1b2e;
+  --navy-foreground: #f3ebdd;
+  --navy-muted: #c8d1df;
+  --navy-border: rgba(243, 235, 221, 0.16);
+  --navy-subtle: #264372;
+
+  /* Footer */
+  --footer-bg: #0f1b2e;
+  --footer-foreground: #f3ebdd;
+  --footer-muted: #c8d1df;
+  --footer-border: rgba(243, 235, 221, 0.16);
+
+  --accent: #f47770;
+  --accent-hover: #f78c86;
+  --accent-foreground: #14243d;
+  --accent-text: #f47770;
+  --contrast-accent-text: #f47770;
+  --accent-soft: rgba(244, 119, 112, 0.16);
+  --accent-border: rgba(244, 119, 112, 0.42);
 }
 
 @theme inline {
@@ -51,15 +81,26 @@
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-navy-surface: var(--navy-surface);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-navy-muted: var(--navy-muted);
+  --color-navy-border: var(--navy-border);
+  --color-navy-subtle: var(--navy-subtle);
+  --color-footer-bg: var(--footer-bg);
+  --color-footer-foreground: var(--footer-foreground);
+  --color-footer-muted: var(--footer-muted);
+  --color-footer-border: var(--footer-border);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-text: var(--accent-text);
+  --color-contrast-accent-text: var(--contrast-accent-text);
   --color-accent-soft: var(--accent-soft);
   --color-accent-border: var(--accent-border);
-  --color-banner: var(--banner);
-  --color-banner-foreground: var(--banner-foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
 html {
@@ -70,11 +111,12 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
+  font-size: 0.9375rem;
+  line-height: 1.58;
   transition: background-color 150ms ease, color 150ms ease;
 }
 
 ::selection {
   background-color: var(--accent-soft);
-  color: var(--accent);
+  color: var(--foreground);
 }

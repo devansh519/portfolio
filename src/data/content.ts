@@ -10,7 +10,6 @@ export interface ApproachItem {
   title: string;
   description: string;
   technologies: string[];
-  tone: "teal" | "indigo" | "amber" | "emerald";
 }
 
 export interface SkillGroup {
@@ -121,7 +120,6 @@ export const siteContent = {
         description:
           "Structured LLM applications and fine-tuned small language models designed for schema reliability and deterministic outputs.",
         technologies: ["PyTorch", "Transformers", "QLoRA", "PEFT", "TRL"],
-        tone: "teal",
       },
       {
         number: "02 / 04",
@@ -130,7 +128,6 @@ export const siteContent = {
         description:
           "Semantic indexing and retrieval pipelines using dense embeddings and vector databases for grounded answers over real repositories and datasets.",
         technologies: ["RAG", "Embeddings", "Qdrant", "FAISS"],
-        tone: "indigo",
       },
       {
         number: "03 / 04",
@@ -139,7 +136,6 @@ export const siteContent = {
         description:
           "Stateful multi-step agent graphs with tool invocation, verification loops, and clear evaluation benchmarks.",
         technologies: ["LangGraph", "LangChain", "Groq", "Pydantic"],
-        tone: "amber",
       },
       {
         number: "04 / 04",
@@ -148,7 +144,6 @@ export const siteContent = {
         description:
           "Typed REST APIs, spatial data workflows, containerized deployments, and automated test suites built for maintainability.",
         technologies: ["FastAPI", "PostgreSQL", "Docker", "Pytest"],
-        tone: "emerald",
       },
     ] satisfies ApproachItem[],
   },
@@ -313,9 +308,14 @@ export const siteContent = {
 
   contactSection: {
     eyebrow: "05 / CONTACT",
-    heading: "Let's build something meaningful.",
-    description:
-      "Open to software engineering internships, AI systems discussions, and backend engineering collaboration. Reach out directly via email.",
-    ctaLabel: "Send an email",
+    headingTop: "LET'S WORK",
+    headingBottom: "TOGETHER",
+    topics: [
+      "Software Engineering Internship",
+      "AI / ML Collaboration",
+      "Backend Engineering",
+      "General Inquiry",
+    ],
+    ctaLabel: "Submit",
   },
 };
