@@ -17,9 +17,9 @@ export function Navbar() {
   useEffect(() => {
     const updateActiveAndScrollState = () => {
       const scrollY = window.scrollY;
-      setIsScrolled(scrollY > 8);
+      setIsScrolled(scrollY > 10);
 
-      if (scrollY < 40) {
+      if (scrollY < 48) {
         setActiveSection("about");
         return;
       }
@@ -33,14 +33,13 @@ export function Navbar() {
         return;
       }
 
-      const offset = 140;
+      const offset = 150;
       let current = "about";
 
       for (const item of navigation) {
         const el = document.getElementById(item.id);
         if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= offset) {
+        if (el.getBoundingClientRect().top <= offset) {
           current = item.id;
         }
       }
@@ -91,22 +90,22 @@ export function Navbar() {
     <header className="sticky top-3 z-40 sm:top-4">
       <Container>
         <div
-          className={`flex items-center justify-between gap-3 rounded-full border border-border bg-surface/90 px-3.5 py-2 backdrop-blur-md transition-shadow duration-200 sm:px-5 ${
+          className={`flex items-center justify-between gap-2 rounded-full border border-border/80 bg-surface/90 px-4 py-2 backdrop-blur-md transition-shadow duration-200 sm:px-5 ${
             isScrolled
-              ? "shadow-md shadow-zinc-950/5 dark:shadow-black/30"
+              ? "shadow-md shadow-zinc-950/5 dark:shadow-black/35"
               : "shadow-xs shadow-zinc-950/3 dark:shadow-none"
           }`}
         >
-          {/* Left: Text Monogram + Name */}
+          {/* Left: Text Monogram + Brand */}
           <Link
             href="#about"
             onClick={() => handleNavClick("about")}
             className="inline-flex shrink-0 items-center gap-2 rounded-full px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            <span className="font-mono text-sm font-bold text-accent">
+            <span className="text-lg font-extrabold tracking-tight text-foreground">
               {profile.monogram}
             </span>
-            <span className="text-xs font-semibold tracking-[0.12em] text-foreground whitespace-nowrap">
+            <span className="text-[11px] font-medium tracking-[0.14em] text-muted uppercase whitespace-nowrap">
               {profile.shortName}
             </span>
           </Link>
@@ -114,7 +113,7 @@ export function Navbar() {
           {/* Center: Desktop Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-1 md:flex"
+            className="hidden items-center gap-1 md:flex lg:gap-2"
           >
             {navigation.map((item) => {
               const isActive = activeSection === item.id;
@@ -124,19 +123,25 @@ export function Navbar() {
                   href={item.href}
                   onClick={() => handleNavClick(item.id)}
                   aria-current={isActive ? "location" : undefined}
-                  className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:text-sm ${
+                  className={`relative px-2 py-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:px-2.5 lg:text-[13px] ${
                     isActive
-                      ? "bg-accent-soft text-accent"
-                      : "text-muted hover:bg-surface-subtle hover:text-foreground"
+                      ? "text-foreground"
+                      : "text-muted hover:text-foreground"
                   }`}
                 >
                   {item.label}
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute right-2 bottom-0.5 left-2 h-0.5 rounded-full bg-accent lg:right-2.5 lg:left-2.5"
+                    />
+                  )}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right: Theme Toggle, CTA Pill, and Mobile Menu Trigger */}
+          {/* Right: Theme Toggle, Let's talk CTA, Mobile Trigger */}
           <div className="flex shrink-0 items-center gap-2">
             <ThemeToggle />
 
