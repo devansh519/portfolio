@@ -162,6 +162,7 @@ export function ContactSection() {
 
               <button
                 type="submit"
+                data-magnetic
                 className="w-full cursor-pointer rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground shadow-xs transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-navy-surface"
               >
                 {contactSection.ctaLabel}
@@ -199,6 +200,7 @@ export function ContactSection() {
                   href={profile.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-magnetic
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-navy-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
                 >
                   <GitHubIcon className="h-4 w-4" />
@@ -210,6 +212,7 @@ export function ContactSection() {
                   href={profile.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-magnetic
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-navy-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
                 >
                   <LinkedInIcon className="h-4 w-4" />

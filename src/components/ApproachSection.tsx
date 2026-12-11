@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Cpu, Database, Network, Server } from "lucide-react";
 import { siteContent } from "@/data/content";
@@ -107,13 +106,13 @@ export function ApproachSection() {
             <span>{approach.footerNote}</span>
           </div>
 
-          <Link
+          <a
             href="#projects"
             className="inline-flex items-center gap-1 font-medium text-foreground transition-colors hover:text-accent-text"
           >
             <span>See the work</span>
             <ArrowUpRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-          </Link>
+          </a>
         </div>
       </Container>
     </section>

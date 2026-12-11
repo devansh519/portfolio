@@ -73,7 +73,12 @@ export function ButtonLink({
 }: ButtonLinkProps) {
   const classes = getButtonClassName(variant, size, className);
 
-  if (external || href.startsWith("mailto:") || href.startsWith("http")) {
+  if (
+    external ||
+    href.startsWith("mailto:") ||
+    href.startsWith("http") ||
+    href.startsWith("#")
+  ) {
     return (
       <a
         href={href}

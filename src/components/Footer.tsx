@@ -30,6 +30,7 @@ export function Footer() {
               href={profile.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-magnetic
               className="inline-flex items-center gap-1.5 text-sm text-footer-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer-bg rounded-sm"
             >
               <GitHubIcon className="h-4 w-4" />
@@ -40,6 +41,7 @@ export function Footer() {
               href={profile.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-magnetic
               className="inline-flex items-center gap-1.5 text-sm text-footer-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer-bg rounded-sm"
             >
               <LinkedInIcon className="h-4 w-4" />
@@ -48,6 +50,7 @@ export function Footer() {
 
             <a
               href={`mailto:${profile.email}`}
+              data-magnetic
               className="inline-flex items-center gap-1.5 text-sm text-footer-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer-bg rounded-sm"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />

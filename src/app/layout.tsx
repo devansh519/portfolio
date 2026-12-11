@@ -4,6 +4,8 @@ import "./globals.css";
 import { siteContent } from "@/data/content";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { IntroOverlay } from "@/components/IntroOverlay";
+import { MagneticCursor } from "@/components/ui/magnetic-cursor";
 
 const barlowCondensed = Barlow_Condensed({
   variable: "--font-display",
@@ -27,7 +29,7 @@ export const metadata: Metadata = {
   description: siteContent.profile.intro,
 };
 
-const themeInitScript = `
+const initScript = `
 (function() {
   try {
     var saved = localStorage.getItem('theme');
@@ -35,6 +37,9 @@ const themeInitScript = `
       document.documentElement.classList.add('dark');
     } else {
       document.documentElement.classList.remove('dark');
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('intro-skip');
     }
   } catch (e) {}
 })();
@@ -48,14 +53,22 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: initScript }} />
       </head>
       <body
         className={`${barlowCondensed.variable} ${dmSans.variable} ${geistMono.variable} flex min-h-screen flex-col bg-background text-foreground antialiased`}
       >
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <MagneticCursor
+          magneticFactor={0.16}
+          blendMode="normal"
+          cursorSize={12}
+          hoverPadding={4}
+        >
+          <IntroOverlay />
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </MagneticCursor>
       </body>
     </html>
   );

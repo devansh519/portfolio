@@ -35,6 +35,19 @@
   --accent-soft: rgba(244, 119, 112, 0.14);
   --accent-border: rgba(244, 119, 112, 0.45);
 
+  /* Hero glassmorphism & ambient lighting — Light mode */
+  --hero-glass-bg: linear-gradient(
+    135deg,
+    rgba(255, 252, 246, 0.68) 0%,
+    rgba(248, 244, 235, 0.42) 100%
+  );
+  --hero-glass-border: rgba(25, 46, 80, 0.12);
+  --hero-glass-shadow:
+    0 20px 50px -24px rgba(25, 46, 80, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --hero-glow-coral: rgba(244, 119, 112, 0.22);
+  --hero-glow-navy: rgba(25, 46, 80, 0.12);
+
   /* Spacing & radius tokens */
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
@@ -71,6 +84,19 @@
   --contrast-accent-text: #f47770;
   --accent-soft: rgba(244, 119, 112, 0.16);
   --accent-border: rgba(244, 119, 112, 0.42);
+
+  /* Hero glassmorphism & ambient lighting — Dark mode */
+  --hero-glass-bg: linear-gradient(
+    135deg,
+    rgba(29, 53, 92, 0.62) 0%,
+    rgba(20, 36, 61, 0.46) 100%
+  );
+  --hero-glass-border: rgba(243, 235, 221, 0.16);
+  --hero-glass-shadow:
+    0 24px 56px -24px rgba(5, 10, 20, 0.6),
+    inset 0 1px 0 rgba(243, 235, 221, 0.12);
+  --hero-glow-coral: rgba(244, 119, 112, 0.18);
+  --hero-glow-navy: rgba(82, 132, 208, 0.2);
 }
 
 @theme inline {
@@ -113,7 +139,56 @@ body {
   font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
   font-size: 0.9375rem;
   line-height: 1.58;
-  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.theme-transition-fallback body {
+  transition: background-color 320ms ease, color 320ms ease;
+}
+
+.intro-skip #intro-overlay {
+  display: none !important;
+}
+
+.hero-glass-panel {
+  background: var(--hero-glass-bg);
+  border: 1px solid var(--hero-glass-border);
+  box-shadow: var(--hero-glass-shadow);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Circular wave View Transitions API */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@keyframes hero-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-hero-marquee {
+  animation: hero-marquee 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-marquee {
+    animation: none;
+  }
 }
 
 ::selection {

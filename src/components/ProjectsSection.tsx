@@ -58,6 +58,7 @@ export function ProjectsSection() {
               <button
                 key={filter}
                 type="button"
+                data-magnetic
                 onClick={() => setActiveFilter(filter)}
                 aria-pressed={isActive}
                 className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
@@ -150,6 +151,7 @@ export function ProjectsSection() {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-magnetic
                   className="inline-flex items-center gap-2 rounded-sm text-sm font-medium text-foreground transition-colors hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
                   <GitHubIcon className="h-4 w-4" />
@@ -165,6 +167,7 @@ export function ProjectsSection() {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-magnetic
                     className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-xs font-semibold text-accent-foreground transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                   >
                     <span>Live Demo</span>

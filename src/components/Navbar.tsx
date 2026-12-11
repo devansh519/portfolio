@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { siteContent } from "@/data/content";
 import { Container } from "@/components/ui/Container";
@@ -11,13 +10,16 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState<string>("about");
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const manualScrollUntilRef = useRef<number>(0);
 
   const { profile, navigation } = siteContent;
 
   useEffect(() => {
-    const updateActiveAndScrollState = () => {
+    const handleScroll = () => {
       const scrollY = window.scrollY;
       setIsScrolled(scrollY > 10);
+
+      if (Date.now() < manualScrollUntilRef.current) return;
 
       if (scrollY < 48) {
         setActiveSection("about");
@@ -30,32 +32,36 @@ export function Navbar() {
 
       if (reachedBottom && document.getElementById("contact")) {
         setActiveSection("contact");
-        return;
       }
-
-      const offset = 150;
-      let current = "about";
-
-      for (const item of navigation) {
-        const el = document.getElementById(item.id);
-        if (!el) continue;
-        if (el.getBoundingClientRect().top <= offset) {
-          current = item.id;
-        }
-      }
-
-      setActiveSection(current);
     };
 
-    updateActiveAndScrollState();
-    window.addEventListener("scroll", updateActiveAndScrollState, {
-      passive: true,
-    });
-    window.addEventListener("resize", updateActiveAndScrollState);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (Date.now() < manualScrollUntilRef.current) return;
+
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      {
+        rootMargin: "-25% 0px -60% 0px",
+        threshold: 0,
+      }
+    );
+
+    for (const item of navigation) {
+      const el = document.getElementById(item.id);
+      if (el) observer.observe(el);
+    }
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
-      window.removeEventListener("scroll", updateActiveAndScrollState);
-      window.removeEventListener("resize", updateActiveAndScrollState);
+      observer.disconnect();
+      window.removeEventListener("scroll", handleScroll);
     };
   }, [navigation]);
 
@@ -81,25 +87,43 @@ export function Navbar() {
     };
   }, []);
 
-  function handleNavClick(sectionId: string) {
+  function handleNavClick(
+    event: MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) {
+    event.preventDefault();
+    manualScrollUntilRef.current = Date.now() + 750;
     setActiveSection(sectionId);
     setMobileMenuOpen(false);
+
+    const target = document.getElementById(sectionId);
+    if (target) {
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      target.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "start",
+      });
+      window.history.replaceState(null, "", `#${sectionId}`);
+    }
   }
 
   return (
     <header className="sticky top-3 z-40 sm:top-4">
       <Container>
         <div
-          className={`flex items-center justify-between gap-2 rounded-full border border-border bg-surface/92 px-3.5 py-1.5 backdrop-blur-md transition-all duration-200 sm:px-5 ${
+          className={`flex items-center justify-between gap-2 rounded-full border border-border bg-surface/95 px-3.5 py-1.5 backdrop-blur-sm transition-shadow duration-200 sm:px-5 ${
             isScrolled
               ? "shadow-md shadow-[#192e50]/8 dark:shadow-black/35"
               : "shadow-xs shadow-[#192e50]/4 dark:shadow-none"
           }`}
         >
           {/* Left: Text Monogram + Brand */}
-          <Link
+          <a
             href="#about"
-            onClick={() => handleNavClick("about")}
+            data-magnetic
+            onClick={(e) => handleNavClick(e, "about")}
             className="inline-flex shrink-0 items-center gap-2 rounded-full px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <span className="font-display text-xl font-extrabold tracking-tight text-foreground leading-none">
@@ -108,7 +132,7 @@ export function Navbar() {
             <span className="text-[11px] font-semibold tracking-[0.14em] text-muted uppercase whitespace-nowrap">
               {profile.shortName}
             </span>
-          </Link>
+          </a>
 
           {/* Center: Desktop Navigation */}
           <nav
@@ -118,10 +142,10 @@ export function Navbar() {
             {navigation.map((item) => {
               const isActive = activeSection === item.id;
               return (
-                <Link
+                <a
                   key={item.id}
                   href={item.href}
-                  onClick={() => handleNavClick(item.id)}
+                  onClick={(e) => handleNavClick(e, item.id)}
                   aria-current={isActive ? "location" : undefined}
                   className={`relative px-2 py-1 text-[11px] font-semibold tracking-[0.1em] uppercase transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:px-2.5 ${
                     isActive
@@ -136,7 +160,7 @@ export function Navbar() {
                       className="absolute right-2 bottom-0 left-2 h-0.5 rounded-full bg-accent lg:right-2.5 lg:left-2.5"
                     />
                   )}
-                </Link>
+                </a>
               );
             })}
           </nav>
@@ -147,6 +171,7 @@ export function Navbar() {
 
             <a
               href={`mailto:${profile.email}`}
+              data-magnetic
               className="hidden items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-xs font-semibold text-accent-foreground shadow-xs transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background md:inline-flex"
             >
               <span>Let&apos;s talk</span>
@@ -185,10 +210,10 @@ export function Navbar() {
               {navigation.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
-                  <Link
+                  <a
                     key={item.id}
                     href={item.href}
-                    onClick={() => handleNavClick(item.id)}
+                    onClick={(e) => handleNavClick(e, item.id)}
                     aria-current={isActive ? "location" : undefined}
                     className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                       isActive
@@ -203,7 +228,7 @@ export function Navbar() {
                         aria-hidden="true"
                       />
                     )}
-                  </Link>
+                  </a>
                 );
               })}
 
