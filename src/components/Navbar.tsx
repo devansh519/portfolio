@@ -1,10 +1,38 @@
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Compass,
+  Cpu,
+  FolderGit2,
+  GraduationCap,
+  Mail,
+  Menu,
+  User,
+  X,
+} from "lucide-react";
 import { siteContent } from "@/data/content";
 import { Container } from "@/components/ui/Container";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { Dock, DockIcon, DockItem } from "@/components/ui/dock";
+
+function getNavIcon(id: string) {
+  switch (id) {
+    case "about":
+      return <User className="h-full w-full" aria-hidden="true" />;
+    case "projects":
+      return <FolderGit2 className="h-full w-full" aria-hidden="true" />;
+    case "approach":
+      return <Compass className="h-full w-full" aria-hidden="true" />;
+    case "skills":
+      return <Cpu className="h-full w-full" aria-hidden="true" />;
+    case "education":
+      return <GraduationCap className="h-full w-full" aria-hidden="true" />;
+    default:
+      return <Mail className="h-full w-full" aria-hidden="true" />;
+  }
+}
 
 export function Navbar() {
   const [activeSection, setActiveSection] = useState<string>("about");
@@ -73,7 +101,7 @@ export function Navbar() {
     };
 
     const handleResize = () => {
-      if (window.innerWidth >= 768) {
+      if (window.innerWidth >= 1024) {
         setMobileMenuOpen(false);
       }
     };
@@ -134,35 +162,38 @@ export function Navbar() {
             </span>
           </a>
 
-          {/* Center: Desktop Navigation */}
-          <nav
-            aria-label="Primary navigation"
-            className="hidden items-center gap-1 md:flex lg:gap-2"
-          >
-            {navigation.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.id)}
-                  aria-current={isActive ? "location" : undefined}
-                  className={`relative px-2 py-1 text-[11px] font-semibold tracking-[0.1em] uppercase transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:px-2.5 ${
-                    isActive
-                      ? "text-foreground"
-                      : "text-muted hover:text-foreground"
-                  }`}
-                >
-                  {item.label}
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute right-2 bottom-0 left-2 h-0.5 rounded-full bg-accent lg:right-2.5 lg:left-2.5"
-                    />
-                  )}
-                </a>
-              );
-            })}
+          {/* Center: Desktop Navigation Dock (Icon + Text) */}
+          <nav aria-label="Primary navigation" className="hidden lg:block">
+            <Dock
+              maxScale={1.08}
+              distance={95}
+              ariaLabel="Primary section dock"
+              className="border-0 bg-transparent p-0"
+            >
+              {navigation.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <DockItem
+                    key={item.id}
+                    className={`transition-colors duration-150 ${
+                      isActive
+                        ? "border border-accent-border bg-accent-soft text-accent-text"
+                        : "text-muted hover:bg-surface-subtle hover:text-foreground"
+                    }`}
+                  >
+                    <a
+                      href={item.href}
+                      onClick={(e) => handleNavClick(e, item.id)}
+                      aria-current={isActive ? "location" : undefined}
+                      className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[11px] font-semibold tracking-[0.06em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    >
+                      <DockIcon>{getNavIcon(item.id)}</DockIcon>
+                      <span>{item.label}</span>
+                    </a>
+                  </DockItem>
+                );
+              })}
+            </Dock>
           </nav>
 
           {/* Right: Theme Toggle, Coral Let's talk CTA, Mobile Trigger */}
@@ -172,7 +203,7 @@ export function Navbar() {
             <a
               href={`mailto:${profile.email}`}
               data-magnetic
-              className="hidden items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-xs font-semibold text-accent-foreground shadow-xs transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-xs font-semibold text-accent-foreground shadow-xs transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:inline-flex"
             >
               <span>Let&apos;s talk</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -188,7 +219,7 @@ export function Navbar() {
                   ? "Close navigation menu"
                   : "Open navigation menu"
               }
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface text-muted transition-colors duration-150 hover:border-border-strong hover:bg-surface-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background md:hidden"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface text-muted transition-colors duration-150 hover:border-border-strong hover:bg-surface-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:hidden"
             >
               {mobileMenuOpen ? (
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -199,12 +230,12 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Dropdown Menu (< 768px) */}
+        {/* Mobile & Tablet Dropdown Menu (< 1024px) */}
         {mobileMenuOpen && (
           <nav
             id="mobile-navigation"
             aria-label="Mobile navigation"
-            className="mt-2 rounded-2xl border border-border bg-surface p-3 shadow-lg shadow-[#192e50]/10 dark:shadow-black/40 md:hidden"
+            className="mt-2 rounded-2xl border border-border bg-surface p-3 shadow-lg shadow-[#192e50]/10 dark:shadow-black/40 lg:hidden"
           >
             <div className="flex flex-col gap-1">
               {navigation.map((item) => {

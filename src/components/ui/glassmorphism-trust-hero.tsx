@@ -10,13 +10,16 @@ import {
   Code2,
   Cpu,
   Database,
+  FolderGit2,
   Layers,
+  Mail,
   Network,
   Server,
   Target,
 } from "lucide-react";
 import { siteContent } from "@/data/content";
 import { GitHubIcon, LinkedInIcon } from "@/components/Icons";
+import { Dock, DockIcon, DockItem } from "@/components/ui/dock";
 
 const STACK_LOGOS = [
   { name: "Python", icon: Code2 },
@@ -153,37 +156,74 @@ export default function GlassmorphismTrustHero() {
               </a>
             </div>
 
-            {/* Social Links */}
-            <div className="mt-6 flex flex-wrap items-center gap-5 border-t border-border pt-5">
-              <a
-                href={profile.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-magnetic
-                className="group inline-flex items-center gap-2 rounded-sm text-sm font-medium text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            {/* Social & Quick-Action Dock (Icon + Text) */}
+            <div className="mt-6 border-t border-border pt-5">
+              <Dock
+                maxScale={1.08}
+                distance={100}
+                ariaLabel="Social and quick action dock"
+                className="rounded-2xl bg-surface/85 backdrop-blur-sm sm:rounded-full"
               >
-                <GitHubIcon className="h-4 w-4 transition-colors group-hover:text-accent" />
-                <span>GitHub</span>
-                <ArrowUpRight
-                  className="h-3.5 w-3.5 opacity-60 transition-colors group-hover:text-accent"
-                  aria-hidden="true"
-                />
-              </a>
+                <DockItem className="border border-border bg-surface-subtle/90 text-foreground transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent-text">
+                  <a
+                    href={profile.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <DockIcon>
+                      <GitHubIcon className="h-full w-full" />
+                    </DockIcon>
+                    <span>GitHub</span>
+                  </a>
+                </DockItem>
 
-              <a
-                href={profile.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-magnetic
-                className="group inline-flex items-center gap-2 rounded-sm text-sm font-medium text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                <LinkedInIcon className="h-4 w-4 transition-colors group-hover:text-accent" />
-                <span>LinkedIn</span>
-                <ArrowUpRight
-                  className="h-3.5 w-3.5 opacity-60 transition-colors group-hover:text-accent"
-                  aria-hidden="true"
-                />
-              </a>
+                <DockItem className="border border-border bg-surface-subtle/90 text-foreground transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent-text">
+                  <a
+                    href={profile.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <DockIcon>
+                      <LinkedInIcon className="h-full w-full" />
+                    </DockIcon>
+                    <span>LinkedIn</span>
+                  </a>
+                </DockItem>
+
+                <DockItem className="border border-border bg-surface-subtle/90 text-foreground transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent-text">
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <DockIcon>
+                      <Mail className="h-full w-full" aria-hidden="true" />
+                    </DockIcon>
+                    <span>Email</span>
+                  </a>
+                </DockItem>
+
+                <DockItem className="border border-border bg-surface-subtle/90 text-foreground transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent-text">
+                  <a
+                    href="#projects"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const el = document.getElementById("projects");
+                      if (el) {
+                        el.scrollIntoView({ behavior: "smooth", block: "start" });
+                        window.history.replaceState(null, "", "#projects");
+                      }
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <DockIcon>
+                      <FolderGit2 className="h-full w-full" aria-hidden="true" />
+                    </DockIcon>
+                    <span>Projects</span>
+                  </a>
+                </DockItem>
+              </Dock>
             </div>
           </motion.div>
 

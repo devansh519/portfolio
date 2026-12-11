@@ -1,7 +1,10 @@
+"use client";
+
 import { Mail } from "lucide-react";
 import { siteContent } from "@/data/content";
 import { Container } from "@/components/ui/Container";
 import { GitHubIcon, LinkedInIcon } from "@/components/Icons";
+import { Dock, DockIcon, DockItem } from "@/components/ui/dock";
 
 export function Footer() {
   const { profile } = siteContent;
@@ -25,38 +28,52 @@ export function Footer() {
             <span>© {currentYear}</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5">
-            <a
-              href={profile.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-magnetic
-              className="inline-flex items-center gap-1.5 text-sm text-footer-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer-bg rounded-sm"
-            >
-              <GitHubIcon className="h-4 w-4" />
-              <span>GitHub</span>
-            </a>
+          <Dock
+            maxScale={1.08}
+            distance={90}
+            ariaLabel="Footer social links"
+            className="border-footer-border bg-navy-subtle/70"
+          >
+            <DockItem className="bg-navy-surface text-footer-foreground transition-colors hover:bg-accent hover:text-accent-foreground">
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <DockIcon>
+                  <GitHubIcon className="h-full w-full" />
+                </DockIcon>
+                <span>GitHub</span>
+              </a>
+            </DockItem>
 
-            <a
-              href={profile.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-magnetic
-              className="inline-flex items-center gap-1.5 text-sm text-footer-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer-bg rounded-sm"
-            >
-              <LinkedInIcon className="h-4 w-4" />
-              <span>LinkedIn</span>
-            </a>
+            <DockItem className="bg-navy-surface text-footer-foreground transition-colors hover:bg-accent hover:text-accent-foreground">
+              <a
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <DockIcon>
+                  <LinkedInIcon className="h-full w-full" />
+                </DockIcon>
+                <span>LinkedIn</span>
+              </a>
+            </DockItem>
 
-            <a
-              href={`mailto:${profile.email}`}
-              data-magnetic
-              className="inline-flex items-center gap-1.5 text-sm text-footer-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer-bg rounded-sm"
-            >
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              <span>Email</span>
-            </a>
-          </div>
+            <DockItem className="bg-navy-surface text-footer-foreground transition-colors hover:bg-accent hover:text-accent-foreground">
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <DockIcon>
+                  <Mail className="h-full w-full" aria-hidden="true" />
+                </DockIcon>
+                <span>Email</span>
+              </a>
+            </DockItem>
+          </Dock>
         </div>
       </Container>
     </footer>
