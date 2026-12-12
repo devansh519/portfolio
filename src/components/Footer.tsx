@@ -11,7 +11,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-footer-border bg-footer-bg py-6 text-footer-foreground">
+    <footer className="relative z-10 border-t border-footer-border bg-footer-bg py-6 text-footer-foreground">
       <Container>
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-footer-muted sm:text-sm">

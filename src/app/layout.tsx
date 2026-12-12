@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { IntroOverlay } from "@/components/IntroOverlay";
 import { MagneticCursor } from "@/components/ui/magnetic-cursor";
+import ParticleDrift from "@/components/ui/particle-drift";
 
 const barlowCondensed = Barlow_Condensed({
   variable: "--font-display",
@@ -56,8 +57,14 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: initScript }} />
       </head>
       <body
-        className={`${barlowCondensed.variable} ${dmSans.variable} ${geistMono.variable} flex min-h-screen flex-col bg-background text-foreground antialiased`}
+        className={`${barlowCondensed.variable} ${dmSans.variable} ${geistMono.variable} relative flex min-h-screen flex-col bg-background text-foreground antialiased`}
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+        >
+          <ParticleDrift mode="auto" density={1} opacity={0.95} />
+        </div>
         <MagneticCursor
           magneticFactor={0.16}
           blendMode="normal"
@@ -66,7 +73,7 @@ export default function RootLayout({
         >
           <IntroOverlay />
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="relative z-10 flex-1">{children}</main>
           <Footer />
         </MagneticCursor>
       </body>
